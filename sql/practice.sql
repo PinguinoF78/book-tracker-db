@@ -48,3 +48,10 @@ JOIN book_authors ba ON ba.book_id = b.book_id
 JOIN authors a ON a.author_id = ba.author_id
 ORDER BY a.name, b.title;
 
+-- show each author and how many books they have, with the most books first.
+SELECT a.name, COUNT(*) AS book_count
+FROM authors a
+JOIN book_authors ba ON ba.author_id = a.author_id
+GROUP BY a.author_id, a.name
+ORDER BY book_count DESC;
+
