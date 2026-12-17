@@ -14,3 +14,12 @@ VALUES ('Jane Austen'), ('F. Scott Fitzgerald');
 
 INSERT INTO book_authors (book_id, author_id)
 VALUES (1, 1), (2, 1), (3, 2);
+
+INSERT INTO shelves (user_id, name)
+SELECT user_id, 'Classics' FROM users WHERE username = 'cristy';
+
+INSERT INTO shelf_books (shelf_id, book_id)
+SELECT s.shelf_id, b.book_id
+FROM shelves s
+JOIN books b ON b.title IN ('Emma', 'The Great Gatsby')
+WHERE s.name = 'Classics';

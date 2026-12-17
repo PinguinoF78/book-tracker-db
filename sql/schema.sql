@@ -28,6 +28,19 @@ CREATE TABLE authors (
 CREATE TABLE book_authors (
     book_id    int NOT NULL REFERENCES books,
     author_id  int NOT NULL REFERENCES authors,
-    PRIMARY KEY (book_id, author_id)
+    PRIMARY KEY (book_id, author_id) -- composite primary key because the combination of book_id and author_id must be unique (a book can't have the same author listed twice)
 );
 
+-- custom shelves: These are your own lists, like "Classics" or "Comfort reads"
+CREATE TABLE shelves (
+    shelf_id    int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id     int NOT NULL REFERENCES users,
+    name        text NOT NULL,
+    UNIQUE (user_id, name) -- user shouldn't have 2 shelves with the same name
+);
+
+CREATE TABLE shelf_books (
+    shelf_id    int NOT NULL REFERENCES shelves,
+    book_id     int NOT NULL REFERENCES books,
+    PRIMARY KEY (shelf_id, book_id)
+);

@@ -55,3 +55,10 @@ JOIN book_authors ba ON ba.author_id = a.author_id
 GROUP BY a.author_id, a.name
 ORDER BY book_count DESC;
 
+-- show the titles of all books on your "Classics" shelf.
+SELECT b.title
+FROM books b
+JOIN shelf_books sb ON sb.book_id = b.book_id
+JOIN shelves s ON s.shelf_id = sb.shelf_id
+JOIN users u ON u.user_id = s.user_id -- added this join to filter by user (two users could each have a "Classics" shelf, so this is to get only yours)
+WHERE s.name = 'Classics' AND u.username = 'cristy';
